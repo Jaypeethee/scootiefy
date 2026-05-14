@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scootiefy Manager</title>
+
+    <link rel="icon" type="image/jpg" href="images/scootiefyfavicon.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">SCOOTIEFY</div>
+        <div class="admin">Admin Panel</div>
+    </header>
+
+    <section class="dashboard">
+        <div class="dashboard-card">
+            <h3>Available</h3>
+            <p id="total-available">0 Units</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Rented</h3>
+            <p id="total-rented">0 Units</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Reserved</h3>
+            <p id="total-reserved">0 Units</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Maintenance</h3>
+            <p id="total-maintenance">0 Units</p>
+        </div>
+    </section>
+
+    <section class="scooter-section">
+        <h2 class="section-title">Scooter Inventory</h2>
+
+        <div class="scooter-container">
+
+                <div class="scooter-card" data-model="adv160">
+                    <img src="images/adv160.png" alt="ADV 160">
+                    <div class="card-content">
+                        <h3>ADV 160</h3>
+                        <div class="availability">
+                            <span id="adv160-available">0</span>/5 available
+                        </div>
+                        <a href="units/adv160.html">
+                            <button class="schedule-btn">View Schedule</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scooter-card" data-model="nmaxv2">
+                    <img src="images/nmaxv2.png" alt="NMAX V2">
+                    <div class="card-content">
+                        <h3>NMAX V2</h3>
+                        <div class="availability">
+                            <span id="nmaxv2-available">0</span>/4 available
+                        </div>
+                        <a href="units/nmaxv2.html">
+                            <button class="schedule-btn">View Schedule</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scooter-card" data-model="aeroxv2">
+                    <img src="images/aeroxv2.png" alt="AEROX V2">
+                    <div class="card-content">
+                        <h3>AEROX V2</h3>
+                        <div class="availability">
+                            <span id="aeroxv2-available">0</span>/3 available
+                        </div>
+                        <a href="units/aeroxv2.html">
+                            <button class="schedule-btn">View Schedule</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scooter-card" data-model="pcx160">
+                    <img src="images/pcx160.png" alt="PCX 160">
+                    <div class="card-content">
+                        <h3>PCX 160</h3>
+                        <div class="availability">
+                            <span id="pcx160-available">0</span>/7 available
+                        </div>
+                        <a href="units/pcx160.html">
+                            <button class="schedule-btn">View Schedule</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scooter-card" data-model="clickv3">
+                    <img src="images/clickv3.png" alt="HONDA CLICK V3">
+                    <div class="card-content">
+                        <h3>HONDA CLICK V3</h3>
+                        <div class="availability">
+                            <span id="clickv3-available">0</span>/7 available
+                        </div>
+                        <a href="units/clickv3.html">
+                            <button class="schedule-btn">View Schedule</button>
+                        </a>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+    apiKey: "AIzaSyBAPTDAEKom6OnxsRTl5D6uIzpeyKyykwA",
+    authDomain: "scootiefy-3f870.firebaseapp.com",
+    databaseURL: "https://scootiefy-3f870-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "scootiefy-3f870",
+    storageBucket: "scootiefy-3f870.firebasestorage.app",
+    messagingSenderId: "816378212259",
+    appId: "1:816378212259:web:4f639a31ff4f6fb63df416",
+    measurementId: "G-M9PXS7D5V8"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const models = {
+            "adv160": {
+                        "total": 5,
+                        "units": [
+                                    "ABC197",
+                                    "XYZ456",
+                                    "DEF789",
+                                    "GIB095",
+                                    "ADV005"
+                        ]
+            },
+            "nmaxv2": {
+                        "total": 4,
+                        "units": [
+                                    "DDQ606",
+                                    "EDP421",
+                                    "PPK814",
+                                    "GVX835"
+                        ]
+            },
+            "aeroxv2": {
+                        "total": 3,
+                        "units": [
+                                    "ANQ916",
+                                    "DEP001",
+                                    "PGI227"
+                        ]
+            },
+            "pcx160": {
+                        "total": 7,
+                        "units": [
+                                    "SHJ728",
+                                    "JPO216",
+                                    "RGT019",
+                                    "SEX331",
+                                    "LGX061",
+                                    "BTS808",
+                                    "MNL892"
+                        ]
+            },
+            "clickv3": {
+                        "total": 7,
+                        "units": [
+                                    "JHJ108",
+                                    "PJW016",
+                                    "RKM019",
+                                    "SEX331",
+                                    "DBT152",
+                                    "BBK908",
+                                    "NHL232"
+                        ]
+            }
+};
+
+        function defaultUnitData(plate) {
+            return {
+                plate,
+                status: "available",
+                pickup: "",
+                return: ""
+            };
+        }
+
+        async function seedMissingData() {
+            for (const [modelKey, model] of Object.entries(models)) {
+                const unitsRef = ref(db, `scooters/${modelKey}/units`);
+                const snapshot = await get(unitsRef);
+
+                if (!snapshot.exists()) {
+                    const units = {};
+                    model.units.forEach(plate => {
+                        units[plate] = defaultUnitData(plate);
+                    });
+                    await set(unitsRef, units);
+                }
+            }
+        }
+
+        function countStatuses(units = {}) {
+            const counts = {
+                available: 0,
+                rented: 0,
+                reserved: 0,
+                maintenance: 0
+            };
+
+            Object.values(units).forEach(unit => {
+                const status = unit.status || "available";
+                if (counts[status] !== undefined) counts[status]++;
+            });
+
+            return counts;
+        }
+
+        function updateDashboard(allData = {}) {
+            let totalAvailable = 0;
+            let totalRented = 0;
+            let totalReserved = 0;
+            let totalMaintenance = 0;
+
+            for (const modelKey of Object.keys(models)) {
+                const units = allData[modelKey]?.units || {};
+                const counts = countStatuses(units);
+
+                totalAvailable += counts.available;
+                totalRented += counts.rented;
+                totalReserved += counts.reserved;
+                totalMaintenance += counts.maintenance;
+
+                const availableEl = document.getElementById(`${modelKey}-available`);
+                if (availableEl) availableEl.textContent = counts.available;
+            }
+
+            document.getElementById("total-available").textContent = `${totalAvailable} Units`;
+            document.getElementById("total-rented").textContent = `${totalRented} Units`;
+            document.getElementById("total-reserved").textContent = `${totalReserved} Units`;
+            document.getElementById("total-maintenance").textContent = `${totalMaintenance} Units`;
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await seedMissingData();
+
+            onValue(ref(db, "scooters"), snapshot => {
+                updateDashboard(snapshot.val() || {});
+            });
+        });
+    </script>
+</body>
+</html>
